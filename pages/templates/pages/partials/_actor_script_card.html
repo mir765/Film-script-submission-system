@@ -1,0 +1,54 @@
+<div class="script-card">
+  <div class="script-header">
+    <div>
+      <div class="script-title">{{ script.title }}</div>
+      <div class="script-meta">
+        Genre: <strong>{{ script.genre }}</strong> &bull; 
+        By: {{ script.uploader.email }} &bull; 
+        Date: {{ script.created_at|date:"M d, Y" }}
+      </div>
+    </div>
+    {% if script.file %}
+      <a href="{% url 'download_script' script.id %}" target="_blank" class="action-btn btn-dl">Download Script (PDF/DOC)</a>
+    {% endif %}
+  </div>
+
+  <div class="script-desc">{{ script.description|truncatewords:40 }}</div>
+
+  <div class="script-actions">
+    <!-- Status Handlers -->
+    <div style="flex:1; display:flex; gap:10px;">
+      {% if not script.is_read %}
+      <form action="{% url 'mark_script_read' script.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="action-btn btn-read">Mark as Read</button>
+      </form>
+      {% endif %}
+
+      {% if not script.actor_interest %}
+      <form action="{% url 'mark_interest' script.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="action-btn btn-interested">Express Interest</button>
+      </form>
+      {% endif %}
+    </div>
+
+    <!-- Meeting Request -->
+    {% if not script.meeting_requested %}
+    <div style="flex:1; border-left:1px solid #e5e7eb; padding-left:15px;">
+      <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:5px;">Request Narration Meeting</div>
+      <form action="{% url 'request_meeting' script.id %}" method="post" class="msg-form">
+        {% csrf_token %}
+        <input type="datetime-local" name="meeting_date" required style="padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 13px;">
+        <textarea name="message" rows="2" placeholder="Send an optional message..."></textarea>
+        <button type="submit" class="action-btn btn-meeting" style="margin-top:-3px;">Request Meeting</button>
+      </form>
+    </div>
+    {% else %}
+    <div style="flex:1; border-left:1px solid #e5e7eb; padding-left:15px;">
+      <div style="font-size:13px; font-weight:700; color:#5b21b6; background:#ede9fe; padding:8px 12px; border-radius:6px; display:inline-block;">✓ Narration Meeting Requested</div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>

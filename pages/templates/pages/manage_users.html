@@ -1,0 +1,185 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body { background: linear-gradient(180deg,#e8eeff,#f0f4ff 50%,#f8fafc); min-height: 100vh; font-family:'Inter',sans-serif; margin:0; padding:0; box-sizing:border-box;}
+
+.admin-topbar {
+    background: linear-gradient(135deg,#020617,#0d1f3c,#1a2744);
+    padding: 24px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: sticky; top: 0; z-index: 50;
+}
+.admin-topbar .logo { font-size: 18px; font-weight: 700; color: white; margin:0;}
+.admin-topbar .logo span { color: #38bdf8; }
+.admin-topbar-actions { display: flex; gap: 12px; }
+.topbar-btn {
+    padding: 9px 18px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.07); color: white; font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: all 0.25s;
+}
+.topbar-btn:hover { background: rgba(255,255,255,0.15); }
+
+.page-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+.page-title { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 24px; }
+
+/* Filter & Search Ribbon */
+.filter-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: white; padding: 16px 20px; border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.04);
+    border: 1px solid #e2e8f0; margin-bottom: 24px; flex-wrap: wrap; gap:15px;
+}
+.filter-form { display: flex; gap: 10px; align-items: center; flex:1; }
+.filter-select, .search-input {
+    padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1;
+    font-family: inherit; font-size: 13px; outline: none; transition: 0.2s;
+}
+.filter-select:focus, .search-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+.search-input { flex: 1; max-width: 350px; }
+.filter-btn {
+    background: #0f172a; color: white; border: none; border-radius: 8px;
+    padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+.filter-btn:hover { background: #334155; }
+
+/* Table */
+.table-wrapper {
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 6px 24px rgba(37,99,235,0.05);
+    border: 1px solid #e2e8f0;
+}
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { background: #f8fafc; padding: 18px 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700; border-bottom: 1px solid #e2e8f0; }
+td { padding: 16px 20px; font-size: 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover { background: #f8fafc; }
+
+/* Badges */
+.badge-role { padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.role-admin { background: #fee2e2; color: #b91c1c; }
+.role-producer { background: #e0e7ff; color: #4338ca; }
+.role-actor { background: #f3e8ff; color: #7e22ce; }
+.role-user { background: #dcfce7; color: #15803d; }
+
+/* Action Buttons */
+.act-group { display: flex; gap: 8px; flex-wrap:wrap; }
+.act-btn {
+    padding: 8px 14px; border-radius: 6px; font-size: 11px; font-weight: 700; border: none; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.2s; text-transform:uppercase; letter-spacing:0.05em;
+}
+.btn-update { background: #0369a1; color: white; border: 1px solid #0369a1; }
+.btn-update:hover { background: #0284c7; }
+.btn-delete { background: white; color: #ef4444; border: 1px solid #fecaca;}
+.btn-delete:hover { background: #fee2e2; }
+
+.form-update {
+    display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+    background:#f8fafc; padding:8px; border-radius:8px; border:1px solid #e2e8f0;
+}
+.update-input {
+    padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 12px;
+}
+.btn-delete { background: #fee2e2; color: #ef4444; border: 1px solid #fecaca;}
+.btn-delete:hover { background: #ef4444; color: white; }
+
+.admin-block { opacity: 0.5; cursor: not-allowed; }
+
+</style>
+</head>
+<body>
+
+<div class="admin-topbar">
+    <div class="logo">⚙️ Admin — <span>User Management</span></div>
+    <div class="admin-topbar-actions">
+        <a href="/admin-dashboard/" class="topbar-btn">← Dashboard</a>
+    </div>
+</div>
+
+<div class="page-section">
+    <div class="page-title">Manage System Profiles</div>
+    
+    <div class="filter-bar">
+        <form class="filter-form" method="GET" action="{% url 'manage_users' %}">
+            <select name="role" class="filter-select">
+                <option value="">All Roles</option>
+                <option value="user" {% if active_role == 'user' %}selected{% endif %}>Users (Creators)</option>
+                <option value="producer" {% if active_role == 'producer' %}selected{% endif %}>Producers</option>
+                <option value="actor" {% if active_role == 'actor' %}selected{% endif %}>Actors</option>
+                <option value="admin" {% if active_role == 'admin' %}selected{% endif %}>Administrators</option>
+            </select>
+            <input type="text" name="q" class="search-input" placeholder="Search by name or email..." value="{{ search_query }}">
+            <button type="submit" class="filter-btn">Filter</button>
+        </form>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Date Joined</th>
+                    <th style="min-width: 320px;">Credentials & Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>#{{ u.id }}</td>
+                    <td><strong style="display:block;">{{ u.first_name }} {{ u.last_name }}</strong> <span style="font-size:12px; color:#64748b;">{{ u.email }}</span></td>
+                    <td>
+                        <span class="badge-role 
+                            {% if u.role == 'admin' %}role-admin
+                            {% elif u.role == 'producer' %}role-producer
+                            {% elif u.role == 'actor' %}role-actor
+                            {% else %}role-user{% endif %}">
+                            {{ u.role }}
+                        </span>
+                    </td>
+                    <td style="font-size: 13px; color: #475569;">{{ u.date_joined|date:"M d, Y" }}</td>
+                    <td>
+                        <div class="act-group">
+                            {% if u.id != request.user.id %}
+                            <form action="{% url 'update_user_credentials' u.id %}" method="POST" class="form-update">
+                                {% csrf_token %}
+                                <input type="email" name="email" value="{{ u.email }}" class="update-input" placeholder="Email Address" required style="width:140px;">
+                                <input type="text" name="password" class="update-input" placeholder="New Password" style="width:100px;">
+                                <button type="submit" class="act-btn btn-update" title="Update Profile">Update</button>
+                            </form>
+                            <form action="{% url 'delete_user' u.id %}" method="POST" style="margin:0; display:flex; align-items:center;" onsubmit="return confirm('Are you sure you want to permanently delete this user? This cannot be undone.');">
+                                {% csrf_token %}
+                                <button type="submit" class="act-btn btn-delete" title="Delete User">Delete</button>
+                            </form>
+                            {% else %}
+                            <span class="admin-block" style="font-size:12px; font-weight:600;">Current Admin Protected</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px; color: #64748b;">No users match your criteria.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer style="margin-top:60px; text-align:center; padding-bottom: 30px; font-size:13px; color:#64748b;">
+    © 2026 <strong>Film Content Analysis and Script Submission System</strong> | Admin Framework
+</footer>
+
+</body>
+</html>

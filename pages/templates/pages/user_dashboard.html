@@ -1,0 +1,895 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="{{ site_name }} user dashboard — manage your script submissions and certification tools.">
+<title>{{ site_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy:   #0B1F3A;
+  --green:  #10b981;
+  --blue:   #2563eb;
+  --amber:  #f59e0b;
+  --rose:   #f43f5e;
+  --violet: #7c3aed;
+  --text:   #0f172a;
+  --muted:  #64748b;
+  --border: #e2e8f0;
+  --soft:   #f8fafc;
+  --card-shadow: 0 4px 24px rgba(15,23,42,0.07);
+  --card-shadow-hover: 0 12px 48px rgba(15,23,42,0.13);
+  --r: 18px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f4ff;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(15,23,42,0.06);
+}
+.topbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--navy);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar-brand span { color: var(--green); }
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.topbar-nav a {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.25s;
+  color: var(--muted);
+}
+.topbar-nav a:hover { background: #f1f5f9; color: var(--navy); }
+.topbar-nav a.active { background: #e0f2fe; color: #0284c7; }
+.topbar-nav .btn-logout {
+  background: var(--navy);
+  color: white;
+  padding: 8px 20px;
+  margin-left: 6px;
+}
+.topbar-nav .btn-logout:hover { background: #1e3a5f; color: white; }
+
+/* ── LAYOUT ── */
+.page-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 32px 80px;
+}
+
+/* ── WELCOME HERO ── */
+.welcome-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 50%, #1a2744 100%);
+  border-radius: 24px;
+  padding: 40px 48px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+.welcome-hero::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 70%);
+  top: -200px; right: -100px;
+}
+.welcome-hero::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+  bottom: -100px; left: -50px;
+}
+.welcome-content { position: relative; z-index: 2; }
+.welcome-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.welcome-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-dot 1.5s infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.8); }
+}
+.welcome-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.welcome-hero h1 span {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.welcome-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  max-width: 480px;
+  line-height: 1.65;
+}
+.welcome-hero-right {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 14px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 16px;
+  padding: 18px 22px;
+  text-align: center;
+  min-width: 90px;
+}
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-num.green  { color: #34d399; }
+.hero-stat-num.blue   { color: #60a5fa; }
+.hero-stat-num.amber  { color: #fbbf24; }
+.hero-stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+@media (max-width: 900px) {
+  .welcome-hero-right { display: none; }
+  .welcome-hero { padding: 32px 28px; }
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title i {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* ── QUICK ACTION CARDS ── */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.qa-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.qa-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--qa-color, var(--green));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.qa-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: transparent;
+}
+.qa-card:hover::after { transform: scaleX(1); }
+
+.qa-icon {
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: white;
+  background: var(--qa-color, var(--green));
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.qa-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.qa-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: -8px;
+  line-height: 1.5;
+}
+.qa-arrow {
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--qa-color, var(--green));
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap 0.25s;
+}
+.qa-card:hover .qa-arrow { gap: 10px; }
+
+@media (max-width: 900px) {
+  .quick-actions { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .quick-actions { grid-template-columns: 1fr; }
+}
+
+/* ── TWO-COLUMN GRID ── */
+.two-col { display: grid; grid-template-columns: 1fr 380px; gap: 24px; margin-bottom: 32px; }
+@media (max-width: 1100px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ── CARD BASE ── */
+.dash-card {
+  background: white;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.dash-card-header {
+  padding: 22px 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.dash-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dash-card-title i { font-size: 14px; color: var(--muted); }
+.dash-card-body { padding: 0 28px 28px; }
+
+/* ── SUBMIT FORM ── */
+.submit-form-card { margin-bottom: 32px; }
+.form-rows { display: flex; flex-direction: column; gap: 14px; }
+.form-row label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: white;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+}
+.btn-submit-script {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(16,185,129,0.3);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.btn-submit-script:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(16,185,129,0.4);
+}
+
+/* ── SCRIPTS TABLE ── */
+.scripts-wrap { overflow-x: auto; }
+.scripts-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.scripts-table th {
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+.scripts-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+  color: var(--text);
+}
+.scripts-table tr:last-child td { border-bottom: none; }
+.scripts-table tr:hover td { background: #fafbff; }
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.pill-pending   { background: #fef9c3; color: #a16207; }
+.pill-interested{ background: #dbeafe; color: #1d4ed8; }
+.pill-accepted  { background: #d1fae5; color: #065f46; }
+.pill-rejected  { background: #ffe4e6; color: #9f1239; }
+.pill-meeting   { background: #ede9fe; color: #5b21b6; }
+
+/* ── MESSAGES ── */
+.msg-thread {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 240px;
+}
+.msg-bubble-out {
+  align-self: flex-end;
+  background: #e0f2fe;
+  color: #0284c7;
+  padding: 8px 12px;
+  border-radius: 12px 12px 0 12px;
+  font-size: 12.5px;
+  max-width: 85%;
+  border: 1px solid #bae6fd;
+}
+.msg-bubble-in {
+  align-self: flex-start;
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 12px 12px 12px 0;
+  font-size: 12.5px;
+  max-width: 85%;
+  color: var(--navy);
+}
+.msg-bubble-meeting {
+  align-self: flex-start;
+  background: #ede9fe;
+  border: 1px solid #c4b5fd;
+  padding: 10px 12px;
+  border-radius: 12px 12px 12px 0;
+  font-size: 12.5px;
+  max-width: 90%;
+  color: #5b21b6;
+}
+.msg-sender { font-size: 10px; font-weight: 700; opacity: 0.7; margin-bottom: 2px; }
+.msg-time   { font-size: 10px; opacity: 0.5; margin-top: 4px; text-align: right; }
+.msg-reply-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.msg-reply-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+.msg-reply-row input:focus { border-color: var(--blue); }
+.msg-reply-row button {
+  padding: 8px 14px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.msg-reply-row button:hover { background: #1d4ed8; }
+
+/* Meeting accept/reject */
+.mtg-actions { display: flex; gap: 6px; margin-top: 8px; }
+.mtg-actions form { margin: 0; }
+.btn-accept { padding: 5px 10px; background: #10b981; color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.btn-reject { padding: 5px 10px; background: #ef4444; color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+/* ── SIDEBAR CARDS ── */
+.sidebar-card {
+  background: white;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.sidebar-card:last-child { margin-bottom: 0; }
+.sidebar-card-header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.sidebar-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebar-card-body { padding: 16px 22px 22px; }
+
+/* Tool shortcuts */
+.tool-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  transition: all 0.25s;
+  color: var(--text);
+}
+.tool-link:hover {
+  border-color: var(--green);
+  background: rgba(16,185,129,0.04);
+  transform: translateX(4px);
+}
+.tool-link:last-child { margin-bottom: 0; }
+.tool-link-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.tool-link-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--navy); }
+.tool-link-text span   { font-size: 12px; color: var(--muted); }
+
+/* Stats mini */
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mini-stat {
+  text-align: center;
+  padding: 16px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.mini-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.mini-stat-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+.empty-state i { font-size: 36px; margin-bottom: 12px; opacity: 0.3; display: block; }
+.empty-state p { font-size: 14px; }
+
+/* Full-width scripts section */
+.scripts-section { margin-bottom: 0; }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .page-layout { padding: 24px 16px 60px; }
+  .topbar { padding: 0 20px; }
+  .topbar-nav a:not(.btn-logout) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<div class="topbar">
+  <a href="/" class="topbar-brand">
+    <i class="fa-solid fa-film"></i>
+    {{ site_short_name }}
+  </a>
+  <nav class="topbar-nav">
+    <a href="/" id="nav-home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="/categories/" id="nav-cert"><i class="fa-solid fa-certificate"></i> Certification</a>
+    <a href="/guidelines/" id="nav-guide"><i class="fa-solid fa-book"></i> Guidelines</a>
+    <a href="{% url 'selfcheck' %}" id="nav-selfcheck" class="active"><i class="fa-solid fa-circle-check"></i> Self Check</a>
+    <a href="{% url 'my_meetings' %}" id="nav-meetings"><i class="fa-solid fa-calendar-days"></i> My Meetings</a>
+    <a href="{% url 'logout' %}" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </nav>
+</div>
+
+<div class="page-layout">
+
+  <!-- ── WELCOME HERO ── -->
+  <div class="welcome-hero">
+    <div class="welcome-content">
+      <div class="welcome-eyebrow">User Dashboard</div>
+      <h1>Welcome to your <span>User Dashboard</span></h1>
+      <p class="welcome-sub">Manage your script submissions, track responses from producers & actors, and use certification tools — all in one place.</p>
+    </div>
+    <div class="welcome-hero-right">
+      <div class="hero-stat">
+        <div class="hero-stat-num amber">{{ count_pending }}</div>
+        <div class="hero-stat-label">Pending</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num blue">{{ count_interested }}</div>
+        <div class="hero-stat-label">Interested</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num green">{{ count_accepted }}</div>
+        <div class="hero-stat-label">Accepted</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── QUICK ACTIONS ── -->
+  <div class="section-title"><i class="fa-solid fa-bolt"></i> Quick Actions</div>
+  <div class="quick-actions">
+    <a href="#submit-script" class="qa-card" style="--qa-color: #10b981;">
+      <div class="qa-icon"><i class="fa-solid fa-file-pen"></i></div>
+      <div>
+        <div class="qa-label">Submit Script</div>
+        <div class="qa-desc">Upload a new script for producers & actors</div>
+      </div>
+      <div class="qa-arrow"><i class="fa-solid fa-arrow-right"></i> Go</div>
+    </a>
+    <a href="{% url 'selfcheck' %}" class="qa-card" style="--qa-color: #f59e0b;">
+      <div class="qa-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <div>
+        <div class="qa-label">Self Check Tool</div>
+        <div class="qa-desc">Run compliance check for your content</div>
+      </div>
+      <div class="qa-arrow"><i class="fa-solid fa-arrow-right"></i> Open</div>
+    </a>
+    <a href="#my-scripts" class="qa-card" style="--qa-color: #2563eb;">
+      <div class="qa-icon"><i class="fa-solid fa-inbox"></i></div>
+      <div>
+        <div class="qa-label">My Submissions</div>
+        <div class="qa-desc">View all your submitted scripts & status</div>
+      </div>
+      <div class="qa-arrow"><i class="fa-solid fa-arrow-right"></i> View</div>
+    </a>
+    <a href="#my-scripts" class="qa-card" style="--qa-color: #7c3aed;">
+      <div class="qa-icon"><i class="fa-solid fa-comments"></i></div>
+      <div>
+        <div class="qa-label">View Messages</div>
+        <div class="qa-desc">Check replies from producers & actors</div>
+      </div>
+      <div class="qa-arrow"><i class="fa-solid fa-arrow-right"></i> View</div>
+    </a>
+  </div>
+
+  <!-- ── TWO COLUMN: SUBMIT FORM + SIDEBAR ── -->
+  <div class="two-col">
+
+    <!-- LEFT: Submit Form -->
+    <div>
+      <div class="section-title"><i class="fa-solid fa-plus"></i> Submit a New Script</div>
+      <div class="dash-card submit-form-card" id="submit-script">
+        <div class="dash-card-header">
+          <div class="dash-card-title"><i class="fa-solid fa-file-pen"></i> New Script Submission</div>
+        </div>
+        <div class="dash-card-body">
+          <p style="font-size:14px; color:var(--muted); margin-bottom:20px;">Producers and actors will be notified and can review your submitted scripts.</p>
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-rows">
+              {% for field in form %}
+              <div class="form-row">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small style="color:var(--muted); font-size:12px;">{{ field.help_text }}</small>{% endif %}
+                {% for error in field.errors %}<small style="color:var(--rose); font-size:12px;">{{ error }}</small>{% endfor %}
+              </div>
+              {% endfor %}
+              <button type="submit" class="btn-submit-script">
+                <i class="fa-solid fa-paper-plane"></i> Submit Script
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Sidebar -->
+    <div>
+      <!-- Stats -->
+      <div class="section-title"><i class="fa-solid fa-chart-pie"></i> Overview</div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">
+          <div class="sidebar-card-title"><i class="fa-solid fa-bars-progress" style="color:var(--blue);"></i> Script Statistics</div>
+        </div>
+        <div class="sidebar-card-body">
+          <div class="mini-stats">
+            <div class="mini-stat" style="background: #fffbeb; border-color: #fde68a;">
+              <div class="mini-stat-num" style="color:#d97706;">{{ count_pending }}</div>
+              <div class="mini-stat-lbl">Pending</div>
+            </div>
+            <div class="mini-stat" style="background: #eff6ff; border-color: #bfdbfe;">
+              <div class="mini-stat-num" style="color:#2563eb;">{{ count_interested }}</div>
+              <div class="mini-stat-lbl">Interested</div>
+            </div>
+            <div class="mini-stat" style="background: #f0fdf4; border-color: #bbf7d0;">
+              <div class="mini-stat-num" style="color:#059669;">{{ count_accepted }}</div>
+              <div class="mini-stat-lbl">Accepted</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certification Tools -->
+      <div class="section-title" style="margin-top:24px;"><i class="fa-solid fa-toolbox"></i> Certification Tools</div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">
+          <div class="sidebar-card-title"><i class="fa-solid fa-certificate" style="color:var(--amber);"></i> Quick Links</div>
+        </div>
+        <div class="sidebar-card-body">
+          <a href="{% url 'selfcheck' %}" class="tool-link">
+            <div class="tool-link-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:white;">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="tool-link-text">
+              <strong>Self Check Tool</strong>
+              <span>Compliance checklist & certification rating</span>
+            </div>
+          </a>
+          <a href="/guidelines/" class="tool-link">
+            <div class="tool-link-icon" style="background:linear-gradient(135deg,#2563eb,#7c3aed); color:white;">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="tool-link-text">
+              <strong>CBFC Guidelines</strong>
+              <span>Browse certification rules & regulations</span>
+            </div>
+          </a>
+          <a href="/categories/" class="tool-link">
+            <div class="tool-link-icon" style="background:linear-gradient(135deg,#10b981,#059669); color:white;">
+              <i class="fa-solid fa-film"></i>
+            </div>
+            <div class="tool-link-text">
+              <strong>Rating Categories</strong>
+              <span>U, UA, A & S explained</span>
+            </div>
+          </a>
+          <a href="/casestudies/" class="tool-link">
+            <div class="tool-link-icon" style="background:linear-gradient(135deg,#f43f5e,#e11d48); color:white;">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <div class="tool-link-text">
+              <strong>Case Studies</strong>
+              <span>Real certification examples</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MY SCRIPTS (FULL WIDTH) ── -->
+  <div class="section-title" id="my-scripts"><i class="fa-solid fa-scroll"></i> My Scripts & Messages</div>
+  <div class="dash-card scripts-section">
+    <div class="dash-card-header">
+      <div class="dash-card-title"><i class="fa-solid fa-layer-group"></i> All Submissions</div>
+      <span style="font-size:13px; color:var(--muted);">{{ scripts|length }} script{{ scripts|length|pluralize }}</span>
+    </div>
+    <div class="dash-card-body">
+      {% if scripts %}
+      <div class="scripts-wrap">
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Genre</th>
+              <th>Status</th>
+              <th>Messages & Feedback</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for script in scripts %}
+            <tr>
+              <td><strong style="font-size:15px;">{{ script.title }}</strong></td>
+              <td style="color:var(--muted);">{{ script.genre }}</td>
+              <td>
+                <span class="status-pill
+                  {% if script.status == 'pending' %}pill-pending{% endif %}
+                  {% if script.status == 'interested' %}pill-interested{% endif %}
+                  {% if script.status == 'accepted' %}pill-accepted{% endif %}
+                  {% if script.status == 'rejected' %}pill-rejected{% endif %}
+                  {% if script.status == 'meeting scheduled' %}pill-meeting{% endif %}
+                ">{{ script.get_status_display }}</span>
+              </td>
+              <td style="min-width:280px;">
+                <div class="msg-thread">
+                  {% if script.actions.all %}
+                    {% for action in script.actions.all %}
+                      {% if action.actor_or_producer.role == 'user' %}
+                        <div class="msg-bubble-out">
+                          <div class="msg-sender">You replied:</div>
+                          {{ action.message_text }}
+                          <div class="msg-time">{{ action.created_at|date:"M d, h:i A" }}</div>
+                        </div>
+                      {% else %}
+                        {% if action.action_type == 'meeting_request' or action.action_type == 'meeting_confirmed' or action.action_type == 'meeting_rejected' %}
+                        <div class="msg-bubble-meeting">
+                          <div class="msg-sender">🎬 Meeting Request — {{ action.actor_or_producer.email }}</div>
+                          {% if action.meeting_date %}<div style="font-weight:700; margin:4px 0;">📅 {{ action.meeting_date|date:"F d, Y" }}</div>{% endif %}
+                          {% if action.message_text %}<div style="font-style:italic;">"{{ action.message_text }}"</div>{% endif %}
+                          {% if action.status == 'pending' %}
+                          <div class="mtg-actions">
+                            <form action="{% url 'respond_meeting' action.id 'accept' %}" method="post">{% csrf_token %}<button type="submit" class="btn-accept">✓ Accept</button></form>
+                            <form action="{% url 'respond_meeting' action.id 'reject' %}" method="post">{% csrf_token %}<button type="submit" class="btn-reject">✕ Reject</button></form>
+                          </div>
+                          {% elif action.status == 'confirmed' or action.action_type == 'meeting_confirmed' %}<div style="font-size:11px; font-weight:700; color:#059669; margin-top:4px;">✓ Confirmed</div>
+                          {% elif action.status == 'rejected' or action.action_type == 'meeting_rejected' %}<div style="font-size:11px; font-weight:700; color:#e11d48; margin-top:4px;">✕ Rejected</div>{% endif %}
+                        </div>
+                        {% elif action.action_type == 'interest' %}
+                        <div class="msg-bubble-in" style="background:#dbeafe; border-color:#bfdbfe; color:#1d4ed8;">
+                          <div class="msg-sender">⭐ Interest — {{ action.actor_or_producer.email }}</div>
+                          Expressed interest in your project!
+                        </div>
+                        {% else %}
+                        <div class="msg-bubble-in">
+                          <div class="msg-sender">{{ action.actor_or_producer.email }}</div>
+                          {{ action.message_text }}
+                          <div class="msg-time">{{ action.created_at|date:"M d, h:i A" }}</div>
+                        </div>
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+                  {% else %}
+                    <em style="font-size:12px; color:var(--muted); text-align:center; display:block; padding:16px;">No messages yet.</em>
+                  {% endif %}
+                </div>
+                <!-- Reply box -->
+                <form action="{% url 'reply_to_message_user' script.id %}" method="post" class="msg-reply-row">
+                  {% csrf_token %}
+                  <input type="text" name="message" placeholder="Reply to producers / actors…" required>
+                  <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+              </td>
+              <td style="color:var(--muted); font-size:13px; white-space:nowrap;">{{ script.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="fa-solid fa-file-circle-xmark"></i>
+        <p>You haven't submitted any scripts yet.<br>Use the form above to get started.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div><!-- /page-layout -->
+
+<script>
+/* Smooth scroll for anchor links */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>

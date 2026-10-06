@@ -1,0 +1,195 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site_name }}</title>
+    <link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(180deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #f8fafc;
+        }
+
+        p.desc {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #38bdf8;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8, #0284c7);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .success-msg {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><span>{{ site_short_name }}</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/categories/">Categories</a>
+            <a href="/guidelines/">Guidelines</a>
+            <a href="/admin-login/" style="background: rgba(56,189,248,0.1); color: #38bdf8;">Admin Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Report a Violation</h1>
+        <p class="desc">Did you observe a movie at the cinema that you believe violates certification guidelines? Submit
+            an anonymous tip below. Our admin team will investigate.</p>
+
+        {% if success %}
+        <div class="success-msg">✅ Your report has been submitted anonymously. Thank you for your feedback!</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Movie Name:</label>
+                {{ form.movie_name }}
+            </div>
+            <div class="form-group">
+                <label>Which Guideline was violated?</label>
+                {{ form.guideline }}
+            </div>
+            <div class="form-group">
+                <label>Describe the Violation:</label>
+                {{ form.violation_description }}
+            </div>
+            <button type="submit" class="submit-btn" style="margin-bottom: 15px;">Submit Anonymous Report</button>
+            <a href="{% url 'public_resolved_reports' %}"
+                style="display: block; text-align: center; color: #38bdf8; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px; transition: color 0.2s;">
+                View Past Resolved Reports →
+            </a>
+        </form>
+    </div>
+
+</body>
+
+</html>

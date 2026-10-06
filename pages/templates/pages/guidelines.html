@@ -1,0 +1,427 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CBFC certification guidelines — simplified, real-time rules for film content, audience classification, and regulatory standards.">
+  <title>{{ site_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+  <style>
+    /* === SHARED HEADER === */
+    .page-header {
+      position: relative;
+      background: linear-gradient(135deg, #05080f 0%, #0d1b38 55%, #1a2744 100%);
+      padding: 100px 60px 80px;
+      overflow: hidden;
+      color: white;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+      top: -200px;
+      left: -150px;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.18) 0%, transparent 70%);
+      bottom: -80px;
+      right: -80px;
+    }
+
+    .page-header .header-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-text .page-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 7px 18px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .header-text h1 span {
+      background: linear-gradient(135deg, #34d399, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-text p {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 580px;
+      line-height: 1.78;
+      margin-bottom: 32px;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-green-sm {
+      padding: 11px 26px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.35);
+      transition: all 0.3s;
+    }
+
+    .btn-green-sm:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-ghost-sm {
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(6px);
+      transition: all 0.3s;
+    }
+
+    .btn-ghost-sm:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* === PAGE BODY === */
+    .page-body {
+      background: linear-gradient(180deg, #f0f4ff 0%, #e8eeff 30%, #f8fafc 100%);
+      padding: 70px 60px 100px;
+    }
+
+    .body-intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    .body-intro .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 14px;
+    }
+
+    .body-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .body-intro h2 span {
+      background: linear-gradient(135deg, #059669, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .body-intro p {
+      font-size: 16px;
+      color: #64748b;
+      line-height: 1.8;
+    }
+
+    /* === GUIDELINE LIST === */
+    .gl-list {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .gl-item {
+      background: white;
+      border-radius: 22px;
+      padding: 0;
+      border: 1px solid rgba(37, 99, 235, 0.08);
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.07);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      transition: transform 0.35s, box-shadow 0.35s;
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    .gl-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .gl-item:hover {
+      transform: translateX(6px) translateY(-4px);
+      box-shadow: 0 24px 60px rgba(37, 99, 235, 0.14);
+    }
+
+    .gl-side {
+      background: linear-gradient(180deg, #05080f, #0d1b38);
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .gl-category-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 20px;
+      padding: 5px 12px;
+    }
+
+    .gl-cert {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fbbf24, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .gl-body {
+      padding: 30px 36px;
+    }
+
+    .gl-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .gl-body p {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.78;
+    }
+
+    /* === FOOTER === */
+    .page-footer {
+      background: #05080f;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 13px;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fbbf24, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .footer-links a:hover {
+      color: #fbbf24;
+    }
+
+    @media(max-width: 720px) {
+      .gl-item {
+        grid-template-columns: 1fr;
+      }
+
+      .gl-side {
+        padding: 20px;
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+
+      .page-header {
+        padding: 80px 24px 60px;
+      }
+
+      .page-body {
+        padding: 50px 20px 80px;
+      }
+
+      .page-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="page-header">
+    <div class="header-mesh"></div>
+    <div class="header-content">
+      <div class="header-text">
+        <span class="page-tag">📘 Dynamic Guidelines</span>
+        <h1>Certification<br><span>Guidelines</span></h1>
+        <p>Policy-driven certification rules maintained in real-time by CBFC administrators — simplified for students,
+          filmmakers, and awareness seekers.</p>
+        <div class="header-btns">
+          <a href="/" class="btn-ghost-sm">← Home</a>
+          <a href="/categories/" class="btn-green-sm">View Categories →</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav">
+  <a href="/categories/">Certification</a>
+  <a href="/guidelines/">Guidelines</a>
+  <a href="/casestudies/">Case Studies</a>
+  {% if user.is_authenticated %}
+      {% if user.role == 'user' or user.role == 'actor' or user.role == 'admin' %}
+          <a href="{% url 'my_meetings' %}" style="margin-right: 5px;">My Meetings</a>
+      {% endif %}
+      {% if user.role == 'user' %}
+          <a href="{% url 'user_dashboard' %}" class="nav-admin" style="background:#10b981; color:white; border-color:#10b981;">Submit Script</a>
+      {% elif user.role == 'producer' %}
+          <a href="{% url 'producer_dashboard' %}" class="nav-admin" style="background:#2563eb; color:white; border-color:#2563eb;">Producer Dashboard</a>
+      {% elif user.role == 'actor' %}
+          <a href="{% url 'actor_dashboard' %}" class="nav-admin" style="background:#8b5cf6; color:white; border-color:#8b5cf6;">Actor Dashboard</a>
+      {% else %}
+          <a href="{% url 'admin_dashboard' %}" class="nav-admin">Admin Dashboard</a>
+      {% endif %}
+      <a href="{% url 'logout' %}" class="nav-admin" style="margin-left: 10px;">Logout</a>
+  {% else %}
+      <a href="{% url 'unified_login' %}" class="nav-admin">Login</a>
+  {% endif %}
+</nav>
+
+  <div class="page-body">
+    <div class="body-intro">
+      <div class="tag">CBFC Regulations</div>
+      <h2>Official Content <span>Guidelines</span></h2>
+      <p>Each guideline below represents a certified rule or principle governing film content classification in India.
+      </p>
+    </div>
+
+    <div class="gl-list" id="glList">
+      {% for g in guidelines %}
+      <div class="gl-item"
+        style="transition: opacity 0.6s {{ forloop.counter0 }}0ms ease, transform 0.6s {{ forloop.counter0 }}0ms ease, box-shadow 0.35s ease, box-shadow 0.35s ease;">
+        <div class="gl-side">
+          <span class="gl-category-pill">{{ g.category }}</span>
+          <div class="gl-cert">{{ g.certification }}</div>
+        </div>
+        <div class="gl-body">
+          <h3>{{ g.title }}</h3>
+          <p>{{ g.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div class="footer-brand">{{ site_name }}</div>
+    <div>© 2026 | IMCA Mini Project</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/categories/">Categories</a>
+      <a href="/selfcheck/">Self Check</a>
+    </div>
+  </footer>
+
+  <script>
+    const items = document.querySelectorAll('.gl-item');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(item => obs.observe(item));
+  </script>
+</body>
+
+</html>

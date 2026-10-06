@@ -1,0 +1,1232 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="{{ site_name }} — explore CBFC ratings, certification guidelines, self-check tools, and real case studies with clarity and precision.">
+<title>{{ site_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+
+<style>
+/* =============================================
+   HOME PAGE LUXURY OVERRIDES
+   ============================================= */
+
+/* --- HERO --- */
+.hero-section {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: #05080f;
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("{% static 'pages/images/hero_cinema_banner.png' %}");
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.35;
+  filter: saturate(1.3);
+}
+
+.hero-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(5, 8, 15, 0.96) 0%,
+    rgba(10, 20, 50, 0.88) 40%,
+    rgba(5, 8, 15, 0.70) 100%
+  );
+}
+
+/* Floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orb-float 8s ease-in-out infinite;
+}
+.orb-1 {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(37,99,235,0.22) 0%, transparent 70%);
+  top: -200px; left: -200px;
+}
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation-delay: -4s;
+}
+.orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(251,191,36,0.12) 0%, transparent 70%);
+  top: 40%; left: 55%;
+  animation-delay: -2s;
+}
+@keyframes orb-float {
+  0%,100% { transform: scale(1) translate(0,0); }
+  50%      { transform: scale(1.12) translate(20px,-30px); }
+}
+
+/* Grid mesh */
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 140px 60px 100px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Left text */
+.hero-text .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 24px;
+  background: rgba(251,191,36,0.08);
+  border: 1px solid rgba(251,191,36,0.25);
+  padding: 8px 18px;
+  border-radius: 30px;
+  animation: fade-up 0.7s ease both;
+}
+.hero-text .eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 24px;
+  animation: fade-up 0.7s 0.1s ease both;
+}
+.hero-text h1 .highlight {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 40%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-text .subtitle {
+  font-size: 18px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.68);
+  margin-bottom: 42px;
+  max-width: 520px;
+  animation: fade-up 0.7s 0.2s ease both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  animation: fade-up 0.7s 0.3s ease both;
+}
+
+.btn-gold {
+  padding: 15px 34px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24, #d97706);
+  color: #0a0f1e;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 32px rgba(251,191,36,0.4);
+  transition: all 0.3s;
+  letter-spacing: 0.3px;
+}
+.btn-gold:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(251,191,36,0.55);
+}
+
+.btn-outline-hero {
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+.btn-outline-hero:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-3px);
+}
+
+/* Hero scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: bounce-down 2s infinite;
+}
+.scroll-hint .arrow {
+  width: 20px; height: 20px;
+  border-right: 2px solid rgba(255,255,255,0.4);
+  border-bottom: 2px solid rgba(255,255,255,0.4);
+  transform: rotate(45deg);
+}
+@keyframes bounce-down {
+  0%,100%{transform: translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(10px)}
+}
+
+/* Hero right — cert showcase */
+.hero-cert-showcase {
+  animation: fade-up 0.7s 0.4s ease both;
+}
+.cert-showcase-img {
+  width: 100%;
+  border-radius: 24px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.cert-badges-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.cert-badge-tile {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 16px 10px;
+  text-align: center;
+  transition: all 0.35s;
+  cursor: default;
+}
+.cert-badge-tile:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-6px);
+  border-color: rgba(251,191,36,0.35);
+  box-shadow: 0 12px 40px rgba(251,191,36,0.15);
+}
+.cert-badge-tile .code {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fbbf24, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.cert-badge-tile .label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+@keyframes fade-up {
+  from { opacity:0; transform: translateY(28px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* --- NAV --- */
+.site-nav { justify-content: center; }
+
+/* =============================================
+   SEARCH TRANSITION BAND
+   ============================================= */
+.search-band {
+  background: linear-gradient(180deg, #05080f 0%, #0d1b38 100%);
+  padding: 50px 40px;
+  text-align: center;
+}
+.search-band .search-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.search-pill-dark {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 60px;
+  overflow: hidden;
+  box-shadow: 0 16px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(251,191,36,0.1);
+  backdrop-filter: blur(12px);
+  transition: box-shadow 0.3s;
+}
+.search-pill-dark:focus-within {
+  box-shadow: 0 0 0 3px rgba(251,191,36,0.25), 0 16px 60px rgba(0,0,0,0.5);
+}
+.search-pill-dark input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 18px 30px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: white;
+  background: transparent;
+}
+.search-pill-dark input::placeholder { color: rgba(255,255,255,0.35); }
+.search-pill-dark button {
+  padding: 16px 36px;
+  border: none;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #0a0f1e;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s;
+  border-radius: 0 60px 60px 0;
+}
+.search-pill-dark button:hover { opacity: 0.88; }
+
+/* =============================================
+   STATS COUNTER BAR
+   ============================================= */
+.stats-bar {
+  background: linear-gradient(135deg, #0d1b38 0%, #1a2744 100%);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 44px 40px;
+}
+.stats-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.stat-item {
+  text-align: center;
+  padding: 24px 20px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fbbf24, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* =============================================
+   SECTION INTRO (light body)
+   ============================================= */
+.body-wrap {
+  background: linear-gradient(180deg, #f0f4ff 0%, #e8eeff 30%, #f8fafc 100%);
+}
+
+.section-intro {
+  text-align: center;
+  padding: 90px 40px 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.section-intro .tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #2563eb;
+  background: rgba(37,99,235,0.08);
+  border: 1px solid rgba(37,99,235,0.18);
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+}
+.section-intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+.section-intro h2 span {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-intro p {
+  font-size: 17px;
+  color: #64748b;
+  line-height: 1.8;
+}
+
+/* =============================================
+   LUXURY FEATURE SHOWCASE (Alternating)
+   ============================================= */
+.feature-showcase {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 60px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(37,99,235,0.1);
+  border: 1px solid rgba(37,99,235,0.1);
+  transition: transform 0.4s, box-shadow 0.4s;
+  background: white;
+  text-decoration: none;
+  color: inherit;
+}
+.feature-row:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 40px 80px rgba(37,99,235,0.18);
+}
+.feature-row.reverse { direction: rtl; }
+.feature-row.reverse > * { direction: ltr; }
+
+.feature-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+}
+.feature-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.feature-row:hover .feature-visual img { transform: scale(1.05); }
+.feature-visual .feat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(37,99,235,0.4) 0%, rgba(124,58,237,0.3) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.feature-row:hover .feat-overlay { opacity: 1; }
+.feat-overlay .feat-link-text {
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 2px solid rgba(255,255,255,0.7);
+  padding: 12px 28px;
+  border-radius: 50px;
+}
+
+.feature-info {
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: white;
+}
+.feature-info .feat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-weight: 900;
+  color: rgba(37,99,235,0.07);
+  line-height: 1;
+  margin-bottom: -10px;
+}
+.feature-info .feat-icon-ring {
+  width: 60px; height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(37,99,235,0.25);
+}
+.feature-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.feature-info p {
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+.feat-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.feat-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #2563eb;
+  text-decoration: none;
+}
+.feat-arrow::after {
+  content: '→';
+  transition: transform 0.3s;
+}
+.feature-row:hover .feat-arrow::after { transform: translateX(6px); }
+
+/* Color variants for feature rows */
+.feat-blue .feat-icon-ring { background: linear-gradient(135deg,#2563eb,#7c3aed); }
+.feat-blue .feat-tag { background: rgba(37,99,235,0.1); color: #2563eb; border: 1px solid rgba(37,99,235,0.2); }
+.feat-blue .feat-arrow { color: #2563eb; }
+
+.feat-emerald .feat-icon-ring { background: linear-gradient(135deg,#10b981,#059669); }
+.feat-emerald .feat-tag { background: rgba(16,185,129,0.1); color: #059669; border: 1px solid rgba(16,185,129,0.2); }
+.feat-emerald .feat-arrow { color: #059669; }
+
+.feat-amber .feat-icon-ring { background: linear-gradient(135deg,#f59e0b,#d97706); }
+.feat-amber .feat-tag { background: rgba(245,158,11,0.1); color: #d97706; border: 1px solid rgba(245,158,11,0.2); }
+.feat-amber .feat-arrow { color: #d97706; }
+
+.feat-violet .feat-icon-ring { background: linear-gradient(135deg,#7c3aed,#6d28d9); }
+.feat-violet .feat-tag { background: rgba(124,58,237,0.1); color: #7c3aed; border: 1px solid rgba(124,58,237,0.2); }
+.feat-violet .feat-arrow { color: #7c3aed; }
+
+.feat-rose .feat-icon-ring { background: linear-gradient(135deg,#f43f5e,#e11d48); }
+.feat-rose .feat-tag { background: rgba(244,63,94,0.1); color: #e11d48; border: 1px solid rgba(244,63,94,0.2); }
+.feat-rose .feat-arrow { color: #e11d48; }
+
+/* =============================================
+   CBFC RATINGS DEEP DIVE — Dark Section
+   ============================================= */
+.ratings-section {
+  background: linear-gradient(135deg, #05080f 0%, #0d1b38 50%, #05080f 100%);
+  padding: 100px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.ratings-section::before {
+  content: '';
+  position: absolute;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251,191,36,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+.ratings-section .s-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #fbbf24;
+  background: rgba(251,191,36,0.08);
+  border: 1px solid rgba(251,191,36,0.25);
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+}
+.ratings-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 800;
+  color: white;
+  margin-bottom: 12px;
+}
+.ratings-section .sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 60px;
+}
+
+.ratings-art {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+  border: 1px solid rgba(251,191,36,0.15);
+  position: relative;
+  z-index: 2;
+}
+.ratings-art img {
+  width: 100%;
+  display: block;
+}
+
+.ratings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.rating-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 40px 24px 36px;
+  text-align: center;
+  transition: all 0.4s;
+  cursor: default;
+}
+.rating-card:hover {
+  background: rgba(255,255,255,0.09);
+  transform: translateY(-12px);
+  border-color: rgba(251,191,36,0.3);
+  box-shadow: 0 24px 60px rgba(251,191,36,0.12);
+}
+.rating-card .r-badge {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.rating-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+}
+.rating-card p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+.rating-card .age-pill {
+  margin-top: 16px;
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* =============================================
+   CINEMA COLLAGE / ABOUT BAND
+   ============================================= */
+.collage-section {
+  position: relative;
+  overflow: hidden;
+  background: #0a0f1e;
+}
+.collage-section .collage-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  opacity: 0.4;
+  filter: saturate(1.4);
+}
+.collage-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(5,8,15,0.92) 0%, rgba(10,20,50,0.7) 50%, rgba(5,8,15,0.85) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+.collage-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.collage-text h2 em {
+  font-style: italic;
+  background: linear-gradient(135deg, #fbbf24, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.collage-text p {
+  font-size: 17px;
+  color: rgba(255,255,255,0.65);
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.75;
+}
+
+/* =============================================
+   FACTS TICKER (upgrade)
+   ============================================= */
+.facts-ticker {
+  background: linear-gradient(135deg, #1e1060, #2563eb, #7c3aed);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+.facts-ticker-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.ticker-label {
+  background: rgba(0,0,0,0.2);
+  padding: 20px 28px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+.ticker-scroll {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 30px;
+}
+.ticker-text {
+  font-size: 15px;
+  color: white;
+  font-weight: 500;
+  white-space: nowrap;
+  animation: none;
+  transition: opacity 0.4s;
+  padding: 20px 0;
+}
+
+
+
+/* =============================================
+   FOOTER PREMIUM
+   ============================================= */
+.site-footer {
+  background: #05080f;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 40px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: rgba(255,255,255,0.4);
+  font-size: 13px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg,#fbbf24,#38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.25s;
+}
+.footer-links a:hover { color: #fbbf24; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; padding: 120px 30px 80px; gap: 40px; }
+  .hero-cert-showcase { display: none; }
+  .feature-row { grid-template-columns: 1fr; }
+  .feature-row.reverse { direction: ltr; }
+  .feature-visual { min-height: 220px; }
+  .feature-showcase { padding: 20px 20px 60px; }
+  .stats-inner { grid-template-columns: repeat(2,1fr); }
+  .ratings-grid { grid-template-columns: repeat(2,1fr); }
+  .site-footer { flex-direction: column; text-align: center; }
+}
+@media (max-width: 600px) {
+  .stats-inner { grid-template-columns: repeat(2,1fr); }
+  .cta-cards { gap: 14px; }
+  .cta-card { min-width: 150px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================== HERO ======================== -->
+<section class="hero-section" id="hero-top">
+  <div class="hero-bg-image"></div>
+  <div class="hero-overlay-gradient"></div>
+  <div class="hero-mesh"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="eyebrow">{{ site_short_name }}</span>
+      <h1>{{ site_name }}</h1>
+      <p class="subtitle">
+        An awareness platform for students, creators &amp; enthusiasts to explore CBFC certification rules, content guidelines, and real industry case studies — with clarity, depth &amp; elegance.
+      </p>
+      <div class="hero-cta">
+        <a href="/categories/" class="btn-gold" id="hero-explore-btn">
+          🎬 Explore Categories
+        </a>
+        <a href="/selfcheck/" class="btn-outline-hero" id="hero-selfcheck-btn">
+          ✅ Quick Self-Check
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-cert-showcase">
+      <img src="{% static 'pages/images/cert_ratings_art.png' %}" alt="CBFC Certification Ratings — U, UA, A, S" class="cert-showcase-img">
+      <div class="cert-badges-row">
+        <div class="cert-badge-tile">
+          <div class="code">U</div>
+          <div class="label">Universal</div>
+        </div>
+        <div class="cert-badge-tile">
+          <div class="code">UA</div>
+          <div class="label">Guidance</div>
+        </div>
+        <div class="cert-badge-tile">
+          <div class="code">A</div>
+          <div class="label">Adults</div>
+        </div>
+        <div class="cert-badge-tile">
+          <div class="code">S</div>
+          <div class="label">Special</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ======================== STICKY NAV ======================== -->
+<nav class="site-nav">
+  <a href="/categories/">Certification</a>
+  <a href="/guidelines/">Guidelines</a>
+  <a href="/casestudies/">Case Studies</a>
+  {% if user.is_authenticated %}
+      {% if user.role == 'user' %}
+          <a href="{% url 'user_dashboard' %}" class="nav-admin" style="background:#10b981; color:white; border-color:#10b981;">Submit Script</a>
+      {% elif user.role == 'producer' %}
+          <a href="{% url 'producer_dashboard' %}" class="nav-admin" style="background:#2563eb; color:white; border-color:#2563eb;">Producer Dashboard</a>
+      {% elif user.role == 'actor' %}
+          <a href="{% url 'actor_dashboard' %}" class="nav-admin" style="background:#8b5cf6; color:white; border-color:#8b5cf6;">Actor Dashboard</a>
+      {% else %}
+          <a href="{% url 'admin_dashboard' %}" class="nav-admin">Admin Dashboard</a>
+      {% endif %}
+      <a href="{% url 'logout' %}" class="nav-admin" style="margin-left: 10px;">Logout</a>
+  {% else %}
+      <a href="{% url 'unified_login' %}" class="nav-admin">Login</a>
+  {% endif %}
+</nav>
+
+<!-- ======================== SCRIPT CALLS ======================== -->
+{% if user.is_authenticated and user.role == 'user' and script_calls %}
+<div class="content-wrapper" style="margin-top:40px; padding: 0 40px;">
+  <div class="grid-header">
+    <div>
+      <h2 class="section-title">Active Calls for Scripts</h2>
+      <p class="section-subtitle">Producers are actively looking for the following projects</p>
+    </div>
+  </div>
+  <div class="grid-layout">
+    {% for call in script_calls %}
+    <div class="card premium-card">
+      <div style="font-size:12px; font-weight:700; color:#2563eb; letter-spacing:1px; margin-bottom:5px; text-transform:uppercase;">Producer Request &bull; {{ call.producer.email }}</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:20px; color:#0f172a; margin-bottom:10px;">{{ call.title }}</h3>
+      <div style="margin-bottom:10px;"><span class="badge" style="background:#f1f5f9; color:#475569; padding:4px 8px; border-radius:4px; font-weight:600; font-size:12px;">{{ call.genre }}</span></div>
+      <p style="color:#475569; font-size:14px; line-height:1.6; margin-bottom:15px;">{{ call.description }}</p>
+      <div style="font-size:11px; color:#94a3b8; border-top:1px solid #e2e8f0; padding-top:10px;">Posted on {{ call.created_at|date:"M d, Y" }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ======================== SEARCH BAND ======================== -->
+<div class="search-band">
+  <p class="search-label">Search the system</p>
+  <div class="search-pill-dark">
+    <form action="{% url 'search' %}" method="get" style="display:flex;width:100%;">
+      <input type="text" name="q" id="main-search-input" placeholder="Search certifications, guidelines, case studies…" required>
+      <button type="submit" id="main-search-btn">Search →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ======================== STATS BAR ======================== -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num" data-target="4" id="stat-ratings">0</div>
+      <div class="stat-label">Certification Ratings</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="25" id="stat-offices">0</div>
+      <div class="stat-label">CBFC Regional Offices</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="1951" id="stat-year">1800</div>
+      <div class="stat-label">Founded (Cinematograph Act)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="1200" id="stat-films">0</div>
+      <div class="stat-label">Films Certified Annually</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== BODY — LIGHT ======================== -->
+<div class="body-wrap">
+
+  <!-- Intro -->
+  <div class="section-intro">
+    <div class="tag">What We Offer</div>
+    <h2>Everything Inside the <span>{{ site_short_name }}</span><br>In One Place</h2>
+    <p>Explore each module of the {{ site_name }} — crafted to help you truly understand the CBFC certification process from every angle.</p>
+  </div>
+
+  <!-- Feature Showcase -->
+  <div class="feature-showcase">
+
+    <!-- 1 — Categories -->
+    <a href="/categories/" class="feature-row feat-blue" id="feature-categories">
+      <div class="feature-visual">
+        <img src="{% static 'pages/images/feature_categories.png' %}" alt="Film Certification Categories">
+        <div class="feat-overlay"><span class="feat-link-text">Explore →</span></div>
+      </div>
+      <div class="feature-info">
+        <div class="feat-number">01</div>
+        <div class="feat-icon-ring">🎬</div>
+        <span class="feat-tag">Certification Types</span>
+        <h3>Categories</h3>
+        <p>Deep-dive into CBFC's four core certificates: U, UA, A, and S. Understand precisely what content factors push a film into each category and what restrictions apply to each audience segment.</p>
+        <span class="feat-arrow">Learn about categories</span>
+      </div>
+    </a>
+
+    <!-- 2 — Guidelines (Reversed) -->
+    <a href="/guidelines/" class="feature-row feat-emerald reverse" id="feature-guidelines">
+      <div class="feature-visual">
+        <img src="{% static 'pages/images/feature_guidelines.png' %}" alt="CBFC Certification Guidelines">
+        <div class="feat-overlay"><span class="feat-link-text">Explore →</span></div>
+      </div>
+      <div class="feature-info">
+        <div class="feat-number">02</div>
+        <div class="feat-icon-ring">📘</div>
+        <span class="feat-tag">Rules & Regulations</span>
+        <h3>Guidelines</h3>
+        <p>Simplified and maintained certification rules — updated by administrators. Discover the legal framework, content restrictions, exemptions, and appeal processes in a readable format.</p>
+        <span class="feat-arrow">Read guidelines</span>
+      </div>
+    </a>
+
+
+    <!-- 5 — Case Studies -->
+    <a href="/casestudies/" class="feature-row feat-rose" id="feature-casestudies">
+      <div class="feature-visual">
+        <img src="{% static 'pages/images/feature_casestudies.png' %}" alt="Case Studies">
+        <div class="feat-overlay"><span class="feat-link-text">Read Cases →</span></div>
+      </div>
+      <div class="feature-info">
+        <div class="feat-number">05</div>
+        <div class="feat-icon-ring">📚</div>
+        <span class="feat-tag">Real Industry Examples</span>
+        <h3>Case Studies</h3>
+        <p>Explore curated real-world case studies of landmark certified films, controversial decisions, and appeals. Learn how guidelines were applied — or challenged — in industry-shaping moments.</p>
+        <span class="feat-arrow">Explore case studies</span>
+      </div>
+    </a>
+
+
+  </div>
+</div>
+<!-- END BODY WRAP -->
+
+<!-- ======================== RATINGS DEEP DIVE ======================== -->
+<section class="ratings-section" id="ratings-section">
+  <div class="s-tag">CBFC Certification</div>
+  <h2>The Four Rating Standards</h2>
+  <p class="sub">India's Central Board of Film Certification — the guardian of content standards since 1951</p>
+
+  <div class="ratings-art">
+    <img src="{% static 'pages/images/cert_ratings_art.png' %}" alt="CBFC Certification Ratings Art">
+  </div>
+
+  <div class="ratings-grid">
+    <div class="rating-card" id="rating-u">
+      <div class="r-badge">U</div>
+      <h4>Universal</h4>
+      <p>Suitable for all age groups. Clean content free of adult themes, inappropriate language, or disturbing imagery.</p>
+      <span class="age-pill" style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.25);">All Ages</span>
+    </div>
+    <div class="rating-card" id="rating-ua">
+      <div class="r-badge">UA</div>
+      <h4>Parental Guidance</h4>
+      <p>Family-friendly but may contain mild content. Parental guidance advised for children under 12 years.</p>
+      <span class="age-pill" style="background:rgba(59,130,246,0.15);color:#3b82f6;border:1px solid rgba(59,130,246,0.25);">12+ w/ Guidance</span>
+    </div>
+    <div class="rating-card" id="rating-a">
+      <div class="r-badge">A</div>
+      <h4>Adults Only</h4>
+      <p>Restricted to adults (18+). May contain strong language, adult themes, violence, or mature sexual content.</p>
+      <span class="age-pill" style="background:rgba(244,63,94,0.15);color:#f43f5e;border:1px solid rgba(244,63,94,0.25);">18+ Only</span>
+    </div>
+    <div class="rating-card" id="rating-s">
+      <div class="r-badge">S</div>
+      <h4>Special Category</h4>
+      <p>Restricted to specific professional or specialist audiences such as doctors, scientists, or educators.</p>
+      <span class="age-pill" style="background:rgba(245,158,11,0.15);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);">Specialists Only</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== CINEMA COLLAGE BAND ======================== -->
+<div class="collage-section" id="about-cinema">
+  <img src="{% static 'pages/images/cinema_collage.png' %}" alt="Indian Cinema Collage" class="collage-img">
+  <div class="collage-overlay">
+    <div class="collage-text">
+      <h2>
+        The Legacy of<br>
+        <em>Indian Cinema</em> &amp; Certification
+      </h2>
+      <p>From 1951's Cinematograph Act to today's digital age — film certification has evolved to balance creative freedom with responsible viewing. This platform brings that history and process to you.</p>
+      <a href="/timeline/" class="btn-gold" id="collage-cta-btn">Explore the History →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== FACTS TICKER ======================== -->
+<div class="facts-ticker" id="facts-ticker">
+  <div class="facts-ticker-inner">
+    <div class="ticker-label">📽️ Did You Know</div>
+    <div class="ticker-scroll">
+      <p class="ticker-text" id="tickerText">Animation films can receive UA or A certification depending on content.</p>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ======================== FOOTER ======================== -->
+<footer class="site-footer" id="site-footer">
+  <div class="footer-brand">{{ site_name }}</div>
+  <div style="color: rgba(255,255,255,0.35); font-size: 13px;">
+    © 2026 &nbsp;|&nbsp; IMCA Mini Project &nbsp;|&nbsp; Raising awareness about India's film certification landscape
+  </div>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/categories/">Categories</a>
+    <a href="/guidelines/">Guidelines</a>
+    <a href="/casestudies/">Cases</a>
+    <a href="/admin-login/">Admin</a>
+  </div>
+</footer>
+
+<!-- ======================== SCRIPTS ======================== -->
+<script>
+/* --- Animated Counter --- */
+function animateCounter(el, target, duration = 1600, prefix = '', suffix = '') {
+  const isYear = target > 1000 && target < 2100;
+  const start = isYear ? el.getAttribute('data-start') || 1800 : 0;
+  const startTime = performance.now();
+  function step(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(Number(start) + (target - Number(start)) * eased);
+    el.textContent = prefix + current.toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* Trigger counters on scroll */
+const statEls = [
+  { id: 'stat-ratings', target: 4 },
+  { id: 'stat-offices', target: 25 },
+  { id: 'stat-year',    target: 1951, dataStart: 1800 },
+  { id: 'stat-films',   target: 1200, suffix: '+' },
+];
+let countersRan = false;
+const statsBar = document.querySelector('.stats-bar');
+const observer = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !countersRan) {
+    countersRan = true;
+    statEls.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (el) {
+        if (s.dataStart) el.setAttribute('data-start', s.dataStart);
+        animateCounter(el, s.target, 1800, '', s.suffix || '');
+      }
+    });
+  }
+}, { threshold: 0.4 });
+if (statsBar) observer.observe(statsBar);
+
+/* --- Facts Ticker --- */
+const facts = [
+  "Animation films can receive UA or A certification depending on content.",
+  "OTT content follows different age rating rules compared to theatrical releases.",
+  "Music copyright issues can delay film certification by weeks.",
+  "Violence duration and intent matter more than genre in deciding a certificate.",
+  "The CBFC has 25 regional offices spread across India.",
+  "A film can be re-certified if the producer makes required edits.",
+  "Documentaries are also subject to CBFC certification before public screening.",
+  "The Cinematograph Act 1952 governs all film certifications in India.",
+  "Films refused certification can appeal to the Film Certification Appellate Tribunal.",
+  "Short films and trailers also require separate CBFC certification."
+];
+let tickerIdx = 0;
+const tickerEl = document.getElementById('tickerText');
+if (tickerEl) {
+  tickerEl.style.transition = "opacity 0.4s ease";
+  setInterval(() => {
+    tickerEl.style.opacity = 0;
+    setTimeout(() => {
+      tickerIdx = (tickerIdx + 1) % facts.length;
+      tickerEl.textContent = facts[tickerIdx];
+      tickerEl.style.opacity = 1;
+    }, 450);
+  }, 4500);
+}
+
+/* --- Feature row entrance animation on scroll --- */
+const featureRows = document.querySelectorAll('.feature-row');
+featureRows.forEach((row, i) => {
+  row.style.opacity = '0';
+  row.style.transform = 'translateY(40px)';
+  row.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+});
+const rowObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      rowObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+featureRows.forEach(row => rowObserver.observe(row));
+
+/* --- Rating card entrance --- */
+const ratingCards = document.querySelectorAll('.rating-card');
+ratingCards.forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(30px)';
+  card.style.transition = `opacity 0.6s ${i * 0.1}s ease, transform 0.6s ${i * 0.1}s ease`;
+});
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.2 });
+ratingCards.forEach(card => cardObserver.observe(card));
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+﻿{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#ffffff;
+  --soft:#f8fafc;
+  --border:#e5e7eb;
+  --text:#111827;
+  --muted:#6b7280;
+  --navy:#0B1F3A;
+  --gold:#D4AF37;
+  --shadow:0 12px 35px rgba(0,0,0,0.08);
+  --hover-shadow:0 18px 45px rgba(0,0,0,0.12);
+  --r:16px;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(212,175,55,0.12), transparent 24%),
+    linear-gradient(180deg,#ffffff,#f9fafb);
+  color:var(--text);
+}
+
+.header{
+  background:rgba(255,255,255,0.92);
+  border-bottom:1px solid rgba(229,231,235,0.85);
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(12px);
+}
+.header::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:var(--gold);
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  font-weight:900;
+}
+.logo span{color:var(--gold);}
+
+.actions a{
+  text-decoration:none;
+  padding:10px 18px;
+  border-radius:999px;
+  margin-left:10px;
+  font-weight:600;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:var(--navy);
+  color:#fff;
+}
+.btn-primary:hover{
+  box-shadow:0 0 15px rgba(212,175,55,0.5);
+}
+
+.btn-outline{
+  border:1px solid var(--gold);
+  color:var(--navy);
+}
+.btn-outline:hover{
+  background:var(--gold);
+  color:#000;
+}
+
+.container{
+  max-width:1180px;
+  margin:0 auto;
+  padding:36px 40px 50px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  padding:24px;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.card:hover{
+  box-shadow:var(--hover-shadow);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0 auto auto 0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,var(--gold),rgba(11,31,58,0.9));
+}
+
+.stats-wrap{
+  margin-top:0;
+}
+.section-head{
+  margin-bottom:18px;
+}
+.section-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+.section-head p{
+  color:var(--muted);
+  font-size:14px;
+  max-width:640px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+.stat{
+  background:linear-gradient(180deg,#fff,#fcfcfd);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:14px;
+  position:relative;
+  transition:0.3s;
+  overflow:hidden;
+  min-height:170px;
+}
+.stat:hover{
+  transform:translateY(-5px);
+}
+.stat::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,rgba(212,175,55,0.12),transparent 40%);
+  opacity:0;
+  transition:0.3s;
+}
+.stat:hover::before{
+  opacity:1;
+}
+.stat h2{
+  color:var(--navy);
+  font-size:32px;
+  margin-bottom:6px;
+  position:relative;
+}
+.stat p{
+  font-size:12px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  font-weight:700;
+  position:relative;
+}
+.stat .stat-note{
+  display:block;
+  margin-top:14px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  text-transform:none;
+  letter-spacing:normal;
+  font-weight:500;
+  position:relative;
+}
+
+.modules-section{
+  margin-top:30px;
+}
+.modules{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+.module{
+  background:linear-gradient(180deg,#fff,#fcfcfd);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:24px;
+  text-decoration:none;
+  color:var(--text);
+  transition:0.35s;
+  position:relative;
+  overflow:hidden;
+  min-height:220px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.module::before{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:3px;
+  background:linear-gradient(90deg,var(--navy),var(--gold));
+  opacity:0.75;
+  transition:0.3s;
+}
+.module::after{
+  content:"";
+  position:absolute;
+  top:-30px;
+  right:-20px;
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:rgba(11,31,58,0.05);
+  transition:0.3s;
+}
+.module:hover{
+  border-color:var(--gold);
+  transform:translateY(-6px);
+  box-shadow:var(--hover-shadow);
+}
+.module:hover::before{
+  opacity:1;
+}
+.module:hover::after{
+  transform:scale(1.08);
+}
+.module h3{
+  font-family:'Playfair Display',serif;
+  margin-bottom:10px;
+  font-size:22px;
+  color:var(--navy);
+  position:relative;
+}
+.module p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.7;
+  position:relative;
+}
+.module-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+  margin-bottom:20px;
+}
+.module-index{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:var(--soft);
+  color:var(--navy);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:0.08em;
+  position:relative;
+}
+.module-cta{
+  margin-top:18px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+  position:relative;
+}
+
+.footer{
+  margin-top:40px;
+  font-size:12px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.footer a{
+  text-decoration:none;
+  color:var(--navy);
+  font-weight:600;
+}
+.footer a:hover{
+  color:var(--gold);
+}
+
+@media(max-width:900px){
+  .stats,
+  .modules{
+    grid-template-columns:1fr;
+  }
+  .header,
+  .container{
+    padding-left:20px;
+    padding-right:20px;
+  }
+}
+
+@media(max-width:640px){
+  .header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:14px;
+  }
+  .actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .actions a{
+    margin-left:0;
+  }
+  .section-head{
+    margin-bottom:16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">{{ site_short_name }} <span>Admin Dashboard</span></div>
+  <div class="actions">
+    <a href="/" class="btn-primary">Public Site</a>
+    <a href="{% url 'logout' %}" class="btn-outline">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+  <section class="stats-wrap">
+    <div class="section-head">
+      <div>
+        <h2>Dashboard Metrics</h2>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <h2>{{ total_records }}</h2>
+        <p>Total Records</p>
+        <span class="stat-note">Combined count across every managed section in the system.</span>
+      </div>
+      <div class="stat">
+        <h2>{{ count_categories }}</h2>
+        <p>Categories</p>
+        <span class="stat-note">Certification labels and summaries maintained by the board.</span>
+      </div>
+      <div class="stat">
+        <h2>{{ count_guidelines }}</h2>
+        <p>Guidelines</p>
+        <span class="stat-note">Policy references that inform decisions and explain standards.</span>
+      </div>
+      <div class="stat">
+        <h2>{{ count_cases }}</h2>
+        <p>Case Studies</p>
+        <span class="stat-note">Historical examples used for interpretation and consistency.</span>
+      </div>
+
+      <div class="stat">
+        <h2>{{ count_search_logs }}</h2>
+        <p>Search Topics</p>
+        <span class="stat-note">Audience interest signals collected from search activity.</span>
+      </div>
+    </div>
+    <div class="stats" style="margin-top: 20px;">
+      <div class="stat">
+        <h2>{{ total_accounts }}</h2>
+        <p>Total Accounts</p>
+        <span class="stat-note">All registered platform members.</span>
+      </div>
+      <div class="stat">
+        <h2>{{ total_users }}</h2>
+        <p>Users (Creators)</p>
+        <span class="stat-note">Standard members querying or submitting.</span>
+      </div>
+      <div class="stat">
+        <h2>{{ total_producers }}</h2>
+        <p>Producers</p>
+        <span class="stat-note">System producers scanning projects.</span>
+      </div>
+      <div class="stat">
+        <h2>{{ total_actors }}</h2>
+        <p>Actors</p>
+        <span class="stat-note">Official actors reviewing pitches.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="modules-section">
+    <div class="modules">
+      <a class="module" href="{% url 'manage_users' %}" style="background: linear-gradient(180deg,#fff,#f8fafc); border-color:#0284c7;">
+        <div class="module-top">
+          <div>
+            <h3 style="color:#0369a1;">User Management</h3>
+            <p>Control system accounts, activate/deactivate members, and audit profiles.</p>
+          </div>
+          <div class="module-index" style="background:#e0f2fe; color:#0369a1;">00</div>
+        </div>
+        <div class="module-cta" style="color:#0369a1;">Open module</div>
+      </a>
+
+      <a class="module" href="{% url 'manage_categories' %}">
+        <div class="module-top">
+          <div>
+            <h3>Certification Categories</h3>
+            <p>Manage U, UA, A, and S certificates with clearer editorial control.</p>
+          </div>
+          <div class="module-index">01</div>
+        </div>
+        <div class="module-cta">Open module</div>
+      </a>
+
+      <a class="module" href="{% url 'manage_guidelines' %}">
+        <div class="module-top">
+          <div>
+            <h3>Guidelines</h3>
+            <p>Update decision criteria, board notes, and certification guidance.</p>
+          </div>
+          <div class="module-index">02</div>
+        </div>
+        <div class="module-cta">Open module</div>
+      </a>
+
+      <a class="module" href="{% url 'manage_case_studies' %}">
+        <div class="module-top">
+          <div>
+            <h3>Case Studies</h3>
+            <p>Maintain key incidents and precedent-setting board decisions.</p>
+          </div>
+          <div class="module-index">03</div>
+        </div>
+        <div class="module-cta">Open module</div>
+      </a>
+
+
+
+      <a class="module" href="{% url 'search_logs' %}">
+        <div class="module-top">
+          <div>
+            <h3>Search Logs</h3>
+            <p>Review what visitors look for and identify content demand patterns.</p>
+          </div>
+          <div class="module-index">05</div>
+        </div>
+        <div class="module-cta">Open module</div>
+      </a>
+
+      <a class="module" href="{% url 'admin_analytics' %}" style="border-color: #8b5cf6; background: #f5f3ff;">
+        <div class="module-top">
+          <div>
+            <h3>Data Analytics</h3>
+            <p>Review self-check statistics, total aggregated analyses, and user insights.</p>
+          </div>
+          <div class="module-index" style="background: #8b5cf6; color: white;">06</div>
+        </div>
+        <div class="module-cta" style="color: #6d28d9;">View Analytics</div>
+      </a>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div>&copy; 2026 Film Content Analysis and Script Submission System</div>
+    <div>
+      <a href="/">Home</a> |
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

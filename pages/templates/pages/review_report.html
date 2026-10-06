@@ -1,0 +1,84 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+<style>
+body { background: linear-gradient(180deg,#e8eeff,#f0f4ff 50%,#f8fafc); min-height: 100vh; font-family: 'Inter', sans-serif;}
+
+.admin-topbar {
+    background: linear-gradient(135deg,#020617,#0d1f3c,#1a2744); padding: 24px 40px;
+    display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.admin-topbar .logo { font-size: 18px; font-weight: 700; color: white; text-decoration: none; }
+.admin-topbar .logo span { color: #38bdf8; }
+.topbar-btn { padding: 9px 18px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); color: white; font-size: 13px; font-weight: 600; text-decoration: none; }
+
+.page-section { max-width: 700px; margin: 40px auto; padding: 0 40px; }
+.form-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+.form-title { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 24px; border-bottom: 2px solid #f1f5f9; padding-bottom: 16px; }
+
+.info-group { margin-bottom: 20px; background: #f8fafc; padding: 16px; border-radius: 10px; border: 1px solid #e2e8f0; }
+.info-group label { display: block; font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 6px; }
+.info-group p { font-size: 15px; color: #0f172a; font-weight: 500; margin: 0; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #334155; }
+input, select, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; box-sizing: border-box; }
+textarea { min-height: 120px; resize: vertical; }
+
+.submit-btn { background: linear-gradient(135deg,#2563eb,#1d4ed8); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<div class="admin-topbar">
+    <a href="/dashboard/reports/" class="logo">⚙️ {{ site_short_name }} — <span>Review Report</span></a>
+    <a href="{% url 'manage_reports' %}" class="topbar-btn">← Back to Reports</a>
+</div>
+
+<div class="page-section">
+    <div class="form-card">
+        <h2 class="form-title">Investigate Report #{{ report.id }}</h2>
+        
+        <div class="info-group">
+            <label>Reported Movie</label>
+            <p>{{ report.movie_name }}</p>
+        </div>
+        
+        <div class="info-group">
+            <label>Guideline Violated</label>
+            <p>{{ report.guideline.title }}</p>
+        </div>
+        
+        <div class="info-group">
+            <label>Visitor's Description</label>
+            <p style="font-style: italic;">"{{ report.violation_description }}"</p>
+        </div>
+
+        <form method="POST" style="margin-top: 30px;">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Admin Status:</label>
+                <select name="status">
+                    <option value="Pending" {% if report.status == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="Resolved" {% if report.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                    <option value="Archived" {% if report.status == 'Archived' %}selected{% endif %}>Archived</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Admin Conclusion Note (Internal):</label>
+                <textarea name="admin_note">{{ report.admin_note|default_if_none:'' }}</textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Save Investigation Details</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

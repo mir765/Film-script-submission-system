@@ -1,0 +1,107 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; background: #0a0f1e; }
+.brand-side { flex: 1.4; background: linear-gradient(135deg,#020617 0%,#0d1f3c 60%,#1a2744 100%); display: flex; flex-direction: column; justify-content: center; padding: 80px 70px; position: relative; overflow: hidden; }
+.brand-side::before { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle,rgba(37,99,235,0.3) 0%,transparent 70%); top: -150px; left: -150px; }
+.brand-side::after { content: ''; position: absolute; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle,rgba(124,58,237,0.25) 0%,transparent 70%); bottom: -100px; right: -80px; }
+.brand-mesh { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 50px 50px; }
+.brand-content { position: relative; z-index: 2; }
+.brand-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); padding: 6px 14px; border-radius: 20px; margin-bottom: 24px; }
+.brand-side h1 { font-size: 50px; font-weight: 900; line-height: 1.15; color: white; margin-bottom: 20px; }
+.brand-side h1 span { background: linear-gradient(135deg,#f59e0b,#fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.brand-side p { font-size: 16px; color: rgba(255,255,255,0.55); max-width: 380px; line-height: 1.75; }
+
+.login-side { flex: 1; background: linear-gradient(180deg,#fffbeb,#fef3c7); display: flex; justify-content: center; align-items: center; padding: 60px 40px; border-left: 1px solid rgba(255,255,255,0.06); }
+.login-panel { width: 100%; max-width: 360px; }
+.login-panel h2 { font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+.login-panel p { font-size: 14px; color: #64748b; margin-bottom: 32px; }
+
+.input-group { margin-bottom: 18px; }
+.input-group label { display: block; font-size: 12px; font-weight: 600; color: #1e293b; margin-bottom: 6px; letter-spacing: 0.3px; }
+.input-group input, .input-group select { width: 100%; padding: 14px 16px; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 15px; font-family: 'Inter', sans-serif; color: #1e293b; background: white; outline: none; transition: border-color 0.25s, box-shadow 0.25s; }
+.input-group input:focus, .input-group select:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.1); }
+
+.login-btn { width: 100%; padding: 15px; border: none; border-radius: 12px; background: linear-gradient(135deg,#f59e0b,#d97706); color: white; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; box-shadow: 0 8px 28px rgba(245,158,11,0.35); transition: opacity 0.25s, transform 0.25s; margin-top: 8px; }
+.login-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.login-footer { margin-top: 20px; text-align: center; font-size: 13px; color: #94a3b8; }
+.login-footer a { color: #f59e0b; font-weight: 600; text-decoration: none; }
+.login-footer a:hover { text-decoration: underline; }
+
+.error-msg { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 16px; color: #dc2626; font-size: 13px; margin-top: 16px; }
+
+@media(max-width: 900px) {
+    body { flex-direction: column; }
+    .brand-side { display: none; }
+    .login-side { background: linear-gradient(135deg,#0a0f1e,#1a2744); }
+    .login-panel h2 { color: white; }
+    .login-panel p  { color: rgba(255,255,255,0.55); }
+    .input-group label { color: rgba(255,255,255,0.8); }
+    .input-group input, .input-group select { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: white; }
+    .login-footer { color: rgba(255,255,255,0.4); }
+}
+</style>
+</head>
+<body>
+
+<div class="brand-side">
+    <div class="brand-mesh"></div>
+    <div class="brand-content">
+        <div class="brand-badge">Premium Portal</div>
+        <h1>{{ site_short_name }}</h1>
+        <p>{{ site_name }} gives you direct access to the producer, actor, admin, and user dashboards.</p>
+    </div>
+</div>
+
+<div class="login-side">
+    <div class="login-panel">
+        <h2>Login to {{ site_name }}</h2>
+        <p>Access your designated portal dashboard</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="input-group">
+                <label>Email Address</label>
+                {{ form.username }}
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                {{ form.password }}
+            </div>
+            <div class="input-group">
+                <label>Access Role</label>
+                {{ form.role }}
+            </div>
+            <button type="submit" class="login-btn">Login to Dashboard →</button>
+        </form>
+
+        {% if form.errors %}
+        <div class="error-msg">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="login-footer">
+            Are you a new Creator? <a href="{% url 'signup' %}">Create account</a><br><br>
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

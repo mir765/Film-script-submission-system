@@ -1,0 +1,82 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+<style>
+body { background: linear-gradient(180deg,#e8eeff,#f0f4ff 50%,#f8fafc); min-height: 100vh; font-family: 'Inter', sans-serif;}
+
+.admin-topbar {
+    background: linear-gradient(135deg,#020617,#0d1f3c,#1a2744); padding: 24px 40px;
+    display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.admin-topbar .logo { font-size: 18px; font-weight: 700; color: white; text-decoration: none; }
+.admin-topbar .logo span { color: #38bdf8; }
+.topbar-btn { padding: 9px 18px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); color: white; font-size: 13px; font-weight: 600; text-decoration: none; }
+.topbar-btn:hover { background: rgba(255,255,255,0.15); }
+.topbar-btn.download { background: linear-gradient(135deg,#eab308,#ca8a04); border-color: transparent; }
+
+.page-section { max-width: 1100px; margin: 40px auto; padding: 0 40px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.page-title { font-size: 26px; font-weight: 800; color: #0f172a; }
+
+.report-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-collapse: collapse; }
+.report-table th { background: #0f172a; color: white; padding: 16px; text-align: left; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.report-table td { padding: 16px; border-bottom: 1px solid #e2e8f0; color: #475569; font-size: 14px; }
+.report-table tr:hover { background: #f8fafc; }
+
+.status-badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; }
+.status-Pending { background: #fef08a; color: #854d0e; }
+.status-Resolved { background: #d1fae5; color: #065f46; }
+.status-Archived { background: #e2e8f0; color: #475569; }
+
+.action-btn { background: rgba(37,99,235,0.1); color: #2563eb; padding: 6px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13px; border: 1px solid rgba(37,99,235,0.2); }
+.action-btn:hover { background: #2563eb; color: white; }
+</style>
+</head>
+<body>
+
+<div class="admin-topbar">
+    <a href="/admin-dashboard/" class="logo">⚙️ {{ site_short_name }} — <span>Reports</span></a>
+    <div style="display: flex; gap: 12px;">
+        <a href="/admin-dashboard/" class="topbar-btn">← Dashboard</a>
+        <a href="{% url 'report_digest_pdf' %}" class="topbar-btn download">⬇ Download Investigation Digest</a>
+    </div>
+</div>
+
+<div class="page-section">
+    <div class="page-header">
+        <div class="page-title">Public Violation Reports</div>
+    </div>
+    
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Movie</th>
+                <th>Guideline Flagged</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reports %}
+            <tr>
+                <td>{{ r.created_at|date:"M d, Y" }}</td>
+                <td style="font-weight: 600; color: #0f172a;">{{ r.movie_name }}</td>
+                <td>{{ r.guideline.title }}</td>
+                <td><span class="status-badge status-{{ r.status }}">{{ r.status }}</span></td>
+                <td><a href="{% url 'review_report' r.id %}" class="action-btn">Review</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center; padding: 40px;">No public reports submitted yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

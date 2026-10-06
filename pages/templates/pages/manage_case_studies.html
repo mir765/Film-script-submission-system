@@ -1,0 +1,110 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+<style>
+body { background: linear-gradient(180deg,#e8eeff,#f0f4ff 50%,#f8fafc); min-height:100vh; }
+.admin-topbar {
+    background: linear-gradient(135deg,#020617,#0d1f3c,#1a2744);
+    padding: 24px 40px; display:flex; justify-content:space-between; align-items:center;
+    border-bottom: 1px solid rgba(255,255,255,0.06); position:sticky; top:0; z-index:50;
+}
+.admin-topbar .logo { font-size:18px; font-weight:700; color:white; }
+.admin-topbar .logo span { color:#f472b6; }
+.admin-topbar-actions { display:flex; gap:12px; }
+.topbar-btn {
+    padding:9px 18px; border-radius:9px; border:1px solid rgba(255,255,255,0.18);
+    background:rgba(255,255,255,0.07); color:white; font-size:13px; font-weight:600;
+    text-decoration:none; transition:all 0.25s;
+}
+.topbar-btn:hover { background:rgba(255,255,255,0.15); }
+.topbar-btn.add { background:linear-gradient(135deg,#22c55e,#16a34a); border-color:transparent; }
+.topbar-btn.add:hover { opacity:0.88; }
+
+.page-section { max-width:1100px; margin:40px auto; padding:0 40px; }
+.page-title { font-size:26px; font-weight:800; color:#0f172a; margin-bottom:24px; }
+
+.cs-manage-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:22px;
+}
+
+.cs-manage-card {
+    background:white; border-radius:20px; overflow:hidden;
+    border:1px solid rgba(37,99,235,0.08); box-shadow:0 8px 28px rgba(37,99,235,0.06);
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+.cs-manage-card:hover { transform:translateY(-6px); box-shadow:0 20px 46px rgba(37,99,235,0.12); }
+
+.cs-card-top {
+    background:linear-gradient(135deg,#0a0f1e,#1a2744);
+    padding:18px 22px; position:relative; overflow:hidden;
+}
+.cs-card-top::after {
+    content:''; position:absolute;
+    width:80px; height:80px; border-radius:50%;
+    background:radial-gradient(circle,rgba(244,114,182,0.3) 0%,transparent 70%);
+    top:-20px; right:-20px;
+}
+.cs-cert-tag {
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    color:#f472b6; background:rgba(244,114,182,0.1); border:1px solid rgba(244,114,182,0.3);
+    border-radius:20px; padding:4px 12px; margin-bottom:8px; position:relative; z-index:1;
+}
+.cs-card-title { font-size:16px; font-weight:700; color:white; position:relative; z-index:1; }
+
+.cs-card-body { padding:18px 22px; }
+.cs-card-body p { font-size:13px; color:#64748b; margin-bottom:16px; line-height:1.6; }
+
+.card-actions { display:flex; gap:10px; }
+.card-actions a {
+    padding:7px 14px; border-radius:8px; font-size:12px; font-weight:600;
+    text-decoration:none; transition:all 0.2s;
+}
+.edit-btn  { background:rgba(37,99,235,0.1); color:#2563eb; border:1px solid rgba(37,99,235,0.2); }
+.edit-btn:hover  { background:#2563eb; color:white; }
+.del-btn   { background:rgba(239,68,68,0.08); color:#ef4444; border:1px solid rgba(239,68,68,0.2); }
+.del-btn:hover   { background:#ef4444; color:white; }
+</style>
+</head>
+<body>
+
+<div class="admin-topbar">
+    <div class="logo">⚙️ Admin — <span>Case Studies</span></div>
+    <div class="admin-topbar-actions">
+        <a href="/admin-dashboard/" class="topbar-btn">← Dashboard</a>
+        <a href="/dashboard/cases/add/" class="topbar-btn add">+ Add Case</a>
+    </div>
+</div>
+
+<div class="page-section">
+    <div class="page-title">Case Studies Management</div>
+    <div class="cs-manage-grid">
+        {% for c in cases %}
+        <div class="cs-manage-card">
+            <div class="cs-card-top">
+                <div class="cs-cert-tag">{{ c.certification }}</div>
+                <div class="cs-card-title">{{ c.title }}</div>
+            </div>
+            <div class="cs-card-body">
+                <p>{{ c.incident|truncatewords:18 }}</p>
+                <div class="card-actions">
+                    <a href="/dashboard/cases/edit/{{ c.id }}/" class="edit-btn">Edit</a>
+                    <a href="/dashboard/cases/delete/{{ c.id }}/" class="del-btn">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer class="site-footer" style="margin-top:60px;">
+    © 2026 <strong>Film Content Analysis and Script Submission System</strong> | Admin Panel
+</footer>
+</body>
+</html>

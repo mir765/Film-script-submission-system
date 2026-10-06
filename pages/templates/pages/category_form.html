@@ -1,0 +1,70 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+<style>
+body {
+    margin: 0; min-height: 100vh;
+    background: linear-gradient(135deg,#0a0f1e 0%,#1a2744 100%);
+    display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+}
+.form-panel {
+    width: 100%; max-width: 480px;
+    background: white; border-radius: 24px; padding: 44px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+}
+.form-panel h2 {
+    font-size: 26px; font-weight: 800; color: #0f172a;
+    margin-bottom: 6px;
+}
+.form-panel .sub { font-size: 14px; color: #94a3b8; margin-bottom: 30px; }
+
+.form-panel p { margin-bottom: 0; }
+.form-panel label {
+    display:block; font-size:12px; font-weight:700; color:#1e293b;
+    letter-spacing:0.3px; margin-bottom:5px; margin-top:16px;
+}
+.form-panel input, .form-panel textarea, .form-panel select {
+    width:100%; padding:13px 16px; border:1.5px solid #e2e8f0; border-radius:12px;
+    font-size:14px; font-family:'Inter',sans-serif; color:#1e293b; outline:none;
+    transition:border-color 0.25s, box-shadow 0.25s; background:#fafbff; box-sizing:border-box;
+}
+.form-panel input:focus, .form-panel textarea:focus, .form-panel select:focus {
+    border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,0.1);
+}
+.submit-row {
+    display:flex; gap:12px; margin-top:28px;
+}
+.submit-row button {
+    flex:1; padding:14px; border:none; border-radius:12px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed); color:white;
+    font-size:15px; font-weight:700; cursor:pointer; font-family:'Inter',sans-serif;
+    box-shadow:0 6px 24px rgba(37,99,235,0.3); transition:opacity 0.2s, transform 0.2s;
+}
+.submit-row button:hover { opacity:0.9; transform:translateY(-1px); }
+.back-link {
+    display:block; text-align:center; margin-top:18px;
+    font-size:13px; color:#94a3b8; text-decoration:none;
+}
+.back-link:hover { color:#2563eb; }
+</style>
+</head>
+<body>
+<div class="form-panel">
+    <h2>Category Editor</h2>
+    <div class="sub">Add or update a certification category</div>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="submit-row">
+            <button type="submit">Save Category</button>
+        </div>
+    </form>
+    <a href="/dashboard/categories/" class="back-link">← Back to Categories</a>
+</div>
+</body>
+</html>

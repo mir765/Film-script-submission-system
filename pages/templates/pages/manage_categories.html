@@ -1,0 +1,110 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+<style>
+body { background: linear-gradient(180deg,#e8eeff,#f0f4ff 50%,#f8fafc); min-height: 100vh; }
+
+.admin-topbar {
+    background: linear-gradient(135deg,#020617,#0d1f3c,#1a2744);
+    padding: 24px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: sticky; top: 0; z-index: 50;
+}
+.admin-topbar .logo { font-size: 18px; font-weight: 700; color: white; }
+.admin-topbar .logo span { color: #38bdf8; }
+.admin-topbar-actions { display: flex; gap: 12px; }
+.topbar-btn {
+    padding: 9px 18px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.07); color: white; font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: all 0.25s;
+}
+.topbar-btn:hover { background: rgba(255,255,255,0.15); }
+.topbar-btn.add { background: linear-gradient(135deg,#22c55e,#16a34a); border-color: transparent; }
+.topbar-btn.add:hover { opacity: 0.88; }
+
+.page-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+.page-title { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 24px; }
+
+.manage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 22px;
+}
+
+.manage-card {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid rgba(37,99,235,0.08);
+    box-shadow: 0 6px 24px rgba(37,99,235,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+}
+.manage-card::before {
+    content:''; position:absolute; top:0;left:0;right:0; height:3px;
+    background: linear-gradient(90deg,#2563eb,#7c3aed);
+}
+.manage-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(37,99,235,0.12); }
+
+.manage-code { font-size: 36px; font-weight: 900;
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 10px;
+}
+.manage-card h3 { font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.manage-card p  { font-size: 13px; color: #64748b; line-height: 1.6; margin-bottom: 18px; }
+
+.card-actions { display: flex; gap: 10px; }
+.card-actions a {
+    padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+}
+.edit-btn  { background: rgba(37,99,235,0.1); color: #2563eb; border: 1px solid rgba(37,99,235,0.2); }
+.edit-btn:hover  { background: #2563eb; color: white; }
+.del-btn   { background: rgba(239,68,68,0.08); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+.del-btn:hover   { background: #ef4444; color: white; }
+</style>
+</head>
+<body>
+
+<div class="admin-topbar">
+    <div class="logo">⚙️ Admin — <span>Categories</span></div>
+    <div class="admin-topbar-actions">
+        <a href="/admin-dashboard/" class="topbar-btn">← Dashboard</a>
+        <a href="{% url 'add_category' %}" class="topbar-btn add">+ New Category</a>
+    </div>
+</div>
+
+<div class="page-section">
+    <div class="page-title">Certification Categories</div>
+    <div class="manage-grid">
+        {% for c in categories %}
+        <div class="manage-card">
+            <div class="manage-code">{{ c.code }}</div>
+            <h3>{{ c.title }}</h3>
+            <p>{{ c.description }}</p>
+            <div class="card-actions">
+                <a href="{% url 'edit_category' c.id %}" class="edit-btn">Edit</a>
+                <a href="{% url 'delete_category' c.id %}" class="del-btn">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer class="site-footer" style="margin-top:60px;">
+    © 2026 <strong>Film Content Analysis and Script Submission System</strong> | Admin Panel
+</footer>
+
+</body>
+</html>

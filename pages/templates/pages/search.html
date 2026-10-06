@@ -1,0 +1,165 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site_name }}</title>
+<link href="{% static 'pages/css/theme.css' %}" rel="stylesheet">
+<style>
+
+.sr-header { padding: 70px 40px 50px; text-align: center; }
+.sr-header h1 {
+    font-size: 42px; font-weight: 800; color: white; margin: 14px 0 10px;
+}
+.sr-header p { font-size: 16px; color: rgba(255,255,255,0.6); }
+.sr-header .query-text {
+    display: inline-block;
+    background: rgba(56,189,248,0.15);
+    border: 1px solid rgba(56,189,248,0.35);
+    color: #38bdf8;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 8px 22px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+main {
+    background: linear-gradient(180deg,#e8eeff 0%,#f0f4ff 40%,#f8fafc 100%);
+    padding: 50px 20px 80px;
+    min-height: 50vh;
+}
+
+.sr-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(37,99,235,0.1);
+    border: 1px solid rgba(37,99,235,0.08);
+    position: relative; z-index: 2;
+}
+
+.sr-card h2 {
+    font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 24px;
+}
+
+.result-section {
+    background: #f8faff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(37,99,235,0.1);
+    margin-bottom: 20px;
+}
+.result-section .lbl {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: #2563eb; margin-bottom: 14px;
+}
+.result-section ul { list-style: none; padding: 0; margin: 0; }
+.result-section ul li { margin-bottom: 10px; }
+.result-section ul li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+    border: 1px solid transparent;
+}
+.result-section ul li a:hover {
+    background: rgba(37,99,235,0.06);
+    border-color: rgba(37,99,235,0.12);
+    color: #2563eb;
+}
+.result-section ul li a::before {
+    content: '→';
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.note-text {
+    font-size: 12px; color: #94a3b8; margin-top: 16px; text-align: center; font-style: italic;
+}
+
+.sr-actions { display: flex; gap: 12px; margin-top: 24px; }
+
+</style>
+</head>
+<body>
+
+<header class="site-header sr-header">
+    <div class="header-mesh"></div>
+    <div style="position:relative;z-index:2;">
+        <span class="badge">Search</span>
+        <h1>Search Results</h1>
+        {% if query %}
+        <p>Results for your query</p>
+        <div class="query-text">"{{ query }}"</div>
+        {% else %}
+        <p>Enter a keyword above to search</p>
+        {% endif %}
+    </div>
+</header>
+
+<nav class="site-nav">
+  <a href="/categories/">Certification</a>
+  <a href="/guidelines/">Guidelines</a>
+  <a href="/casestudies/">Case Studies</a>
+  {% if user.is_authenticated %}
+      {% if user.role == 'user' or user.role == 'actor' or user.role == 'admin' %}
+          <a href="{% url 'my_meetings' %}" style="margin-right: 5px;">My Meetings</a>
+      {% endif %}
+      {% if user.role == 'user' %}
+          <a href="{% url 'user_dashboard' %}" class="nav-admin" style="background:#10b981; color:white; border-color:#10b981;">Submit Script</a>
+      {% elif user.role == 'producer' %}
+          <a href="{% url 'producer_dashboard' %}" class="nav-admin" style="background:#2563eb; color:white; border-color:#2563eb;">Producer Dashboard</a>
+      {% elif user.role == 'actor' %}
+          <a href="{% url 'actor_dashboard' %}" class="nav-admin" style="background:#8b5cf6; color:white; border-color:#8b5cf6;">Actor Dashboard</a>
+      {% else %}
+          <a href="{% url 'admin_dashboard' %}" class="nav-admin">Admin Dashboard</a>
+      {% endif %}
+      <a href="{% url 'logout' %}" class="nav-admin" style="margin-left: 10px;">Logout</a>
+  {% else %}
+      <a href="{% url 'unified_login' %}" class="nav-admin">Login</a>
+  {% endif %}
+</nav>
+
+<main>
+    <div class="sr-card">
+        {% if query %}
+        <h2>Related Sections</h2>
+        <div class="result-section">
+            <div class="lbl">Matching Pages</div>
+            <ul>
+                <li><a href="/guidelines/">Certification Guidelines ({{ query }})</a></li>
+                <li><a href="/selfcheck/">Self Check – Content Impact</a></li>
+                <li><a href="/casestudies/">Case Studies & Learning</a></li>
+                <li><a href="/timeline/">Certification Timeline</a></li>
+                <li><a href="/categories/">All Certification Categories</a></li>
+            </ul>
+        </div>
+        <p class="note-text">Results are displayed based on keyword relevance. Advanced search filtering will be available in future phases.</p>
+        {% else %}
+        <h2>No Query Entered</h2>
+        <p style="color:#64748b;font-size:14px;">Please go back and enter a search keyword to find relevant results.</p>
+        {% endif %}
+
+        <div class="sr-actions">
+            <a href="/" class="btn-ghost" style="font-size:13px;padding:10px 22px;color:#1e293b;border-color:#e2e8f0;">← Back to Home</a>
+            <a href="/selfcheck/" class="btn-primary" style="font-size:13px;padding:10px 22px;">Try Self Check</a>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    © 2026 <strong>Film Content Analysis and Script Submission System</strong> | IMCA Mini Project
+</footer>
+
+</body>
+</html>

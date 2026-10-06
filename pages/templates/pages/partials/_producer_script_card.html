@@ -1,0 +1,45 @@
+<div class="script-card">
+  <div class="script-header">
+    <div>
+      <div class="script-title">{{ script.title }}</div>
+      <div class="script-meta">
+        Genre: <strong>{{ script.genre }}</strong> &bull; 
+        By: {{ script.uploader.email }} &bull; 
+        Date: {{ script.created_at|date:"M d, Y" }}
+      </div>
+    </div>
+    {% if script.file %}
+      <a href="{% url 'download_script' script.id %}" target="_blank" class="action-btn btn-dl">Download Script (PDF/DOC)</a>
+    {% endif %}
+  </div>
+
+  <div class="script-desc">{{ script.description|truncatewords:40 }}</div>
+
+  <div class="script-actions">
+    <!-- Status Handlers -->
+    <div style="flex:1; display:flex; gap:10px;">
+      <form action="{% url 'update_script_status' script.id 'interested' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="action-btn btn-interested">Mark Interested</button>
+      </form>
+      <form action="{% url 'update_script_status' script.id 'accepted' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="action-btn btn-accept">Accept Project</button>
+      </form>
+      <form action="{% url 'update_script_status' script.id 'rejected' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="action-btn btn-reject">Reject</button>
+      </form>
+    </div>
+
+    <!-- Messaging -->
+    <div style="flex:1; border-left:1px solid #e5e7eb; padding-left:15px;">
+      <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:5px;">Send Message to User</div>
+      <form action="{% url 'script_feedback' script.id %}" method="post" class="msg-form">
+        {% csrf_token %}
+        <input type="text" name="feedback" placeholder="Write a message..." required>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
